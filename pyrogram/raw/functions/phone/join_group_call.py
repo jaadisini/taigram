@@ -24,7 +24,7 @@ from pyrogram import raw
 from typing import List, Optional, Any
 
 # # # # # # # # # # # # # # # # # # # # # # # #
-#               !!! WARNING !!!               #
+#             !!! WARNING !!!                 #
 #          This is a generated file!          #
 # All changes made in this file will be lost! #
 # # # # # # # # # # # # # # # # # # # # # # # #
@@ -56,26 +56,44 @@ class JoinGroupCall(TLObject):  # type: ignore
         invite_hash (``str``, *optional*):
             N/A
 
+        block (``bytes``, *optional*):
+            N/A
+
+        public_key (``int``, *optional*):
+            N/A
+
     Returns:
         :obj:`Updates <pyrogram.raw.base.Updates>`
     """
 
-    __slots__: List[str] = ["call", "join_as", "params", "muted", "video_stopped", "invite_hash"]
+    __slots__: List[str] = ["call", "join_as", "params", "muted", "video_stopped", "invite_hash", "block", "public_key"]
 
     ID = 0xb132ff7b
     QUALNAME = "functions.phone.JoinGroupCall"
 
-    def __init__(self, *, call: "raw.base.InputGroupCall", join_as: "raw.base.InputPeer", params: "raw.base.DataJSON", muted: Optional[bool] = None, video_stopped: Optional[bool] = None, invite_hash: Optional[str] = None) -> None:
+    def __init__(
+        self,
+        *,
+        call: "raw.base.InputGroupCall",
+        join_as: "raw.base.InputPeer",
+        params: "raw.base.DataJSON",
+        muted: Optional[bool] = None,
+        video_stopped: Optional[bool] = None,
+        invite_hash: Optional[str] = None,
+        block: Optional[bytes] = None,
+        public_key: Optional[int] = None,
+    ) -> None:
         self.call = call  # InputGroupCall
         self.join_as = join_as  # InputPeer
         self.params = params  # DataJSON
         self.muted = muted  # flags.0?true
         self.video_stopped = video_stopped  # flags.2?true
         self.invite_hash = invite_hash  # flags.1?string
+        self.block = block  # flags.3?bytes
+        self.public_key = public_key  # flags.4?long
 
     @staticmethod
     def read(b: BytesIO, *args: Any) -> "JoinGroupCall":
-        
         flags = Int.read(b)
         
         muted = True if flags & (1 << 0) else False
@@ -85,9 +103,20 @@ class JoinGroupCall(TLObject):  # type: ignore
         join_as = TLObject.read(b)
         
         invite_hash = String.read(b) if flags & (1 << 1) else None
+        block = Bytes.read(b) if flags & (1 << 3) else None
+        public_key = Long.read(b) if flags & (1 << 4) else None
         params = TLObject.read(b)
         
-        return JoinGroupCall(call=call, join_as=join_as, params=params, muted=muted, video_stopped=video_stopped, invite_hash=invite_hash)
+        return JoinGroupCall(
+            call=call,
+            join_as=join_as,
+            params=params,
+            muted=muted,
+            video_stopped=video_stopped,
+            invite_hash=invite_hash,
+            block=block,
+            public_key=public_key,
+        )
 
     def write(self, *args) -> bytes:
         b = BytesIO()
@@ -97,6 +126,8 @@ class JoinGroupCall(TLObject):  # type: ignore
         flags |= (1 << 0) if self.muted else 0
         flags |= (1 << 2) if self.video_stopped else 0
         flags |= (1 << 1) if self.invite_hash is not None else 0
+        flags |= (1 << 3) if self.block is not None else 0
+        flags |= (1 << 4) if self.public_key is not None else 0
         b.write(Int(flags))
         
         b.write(self.call.write())
@@ -105,6 +136,12 @@ class JoinGroupCall(TLObject):  # type: ignore
         
         if self.invite_hash is not None:
             b.write(String(self.invite_hash))
+            
+        if self.block is not None:
+            b.write(Bytes(self.block))
+            
+        if self.public_key is not None:
+            b.write(Long(self.public_key))
         
         b.write(self.params.write())
         
