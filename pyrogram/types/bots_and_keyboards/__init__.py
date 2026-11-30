@@ -41,6 +41,7 @@ from .reply_keyboard_markup import ReplyKeyboardMarkup
 from .reply_keyboard_remove import ReplyKeyboardRemove
 from .sent_web_app_message import SentWebAppMessage
 from .web_app_info import WebAppInfo
+from .rich_message_button import RichMessageButton
 
 __all__ = [
     "CallbackGame",
@@ -67,5 +68,6 @@ __all__ = [
     "MenuButtonCommands",
     "MenuButtonWebApp",
     "MenuButtonDefault",
-    "SentWebAppMessage"
+    "SentWebAppMessage",
+    "RichMessageButton"
 ]
